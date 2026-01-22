@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://ojq53o4cvpo8"]
+
+[ext_resource type="PackedScene" uid="uid://d1pd7mwpqik0q" path="res://prueba/Figuras.blend" id="1_fylld"]
+
+[node name="Figuras" instance=ExtResource("1_fylld")]

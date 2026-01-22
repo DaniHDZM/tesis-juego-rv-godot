@@ -1,0 +1,82 @@
+[gd_scene load_steps=14 format=4 uid="uid://brfohvampr8k3"]
+
+[ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_kst1c"]
+[ext_resource type="PackedScene" uid="uid://da2qgxxwwitl6" path="res://addons/godot-xr-tools/objects/highlight/highlight_ring.tscn" id="2_7wahs"]
+[ext_resource type="PackedScene" uid="uid://c25yxb0vt53vc" path="res://addons/godot-xr-tools/objects/grab_points/grab_point_hand_left.tscn" id="3_ovrac"]
+[ext_resource type="Animation" uid="uid://db62hs5s4n2b3" path="res://addons/godot-xr-tools/hands/animations/left/Grip 4.res" id="4_kst1c"]
+[ext_resource type="Script" uid="uid://dhha3lml0btb8" path="res://addons/godot-xr-tools/hands/poses/hand_pose_settings.gd" id="5_pxfd6"]
+[ext_resource type="PackedScene" uid="uid://ctw7nbntd5pcj" path="res://addons/godot-xr-tools/objects/grab_points/grab_point_hand_right.tscn" id="6_qnegu"]
+[ext_resource type="Animation" uid="uid://d1xnpyc08njjx" path="res://addons/godot-xr-tools/hands/animations/right/Grip 4.res" id="7_7wahs"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kst1c"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o4oeu"]
+resource_name = "Material.007"
+cull_mode = 2
+albedo_color = Color(0.906403, 0.811456, 0.193446, 1)
+roughness = 0.5
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_xbjle"]
+_surfaces = [{
+"aabb": AABB(-1, -1, -1, 2, 2, 2),
+"format": 34896613377,
+"index_count": 186,
+"index_data": PackedByteArray("EgAGAAIAEwAGABIAEwASAAIABgAKAAIABgAUAAoACgAUAAIAEwAUAAYAFAAAAAIAFAAVAAAAAAAVAAIAFAAWABUAEwAWABQAFQAWAAsAFQALAAIACwAWAAIAFgAHAAIAFgAXAAcABwAXAAIAFgAYABcAFwAMAAIAFwAYAAwADAAYAAIAFgAZABgAEwAZABYAGAAEAAIAGAAaAAQABAAaAAIAGAAZABoAGgAZAA0AGgANAAIADQAZAAIACAATAAIAEQATAAgAEQAIAAIAGwATABEAAwARAAIAGwARAAMAGwADAAIAHAATABsAGQATABwAEAAbAAIAHQAbABAAHAAbAB0AHQAQAAIAHAAdAAUABQAdAAIAHAAFAAIAGQAcAB4ADwAcAAIAHwAcAA8AHwAPAAIAHgAcAB8AAQAfAAIAHgAfAAEAHgABAAIAGQAJAAIADgAeAAIAGQAgAAkAGQAeACAAIAAeAA4ACQAgAAIAIAAOAAIA"),
+"lods": [0.0223411, PackedByteArray("BgAKAAIACAAKAAYACAAGAAIACgAAAAIACgALAAAAAAALAAIACAALAAoACwAHAAIACwAMAAcABwAMAAIACwANAAwACAANAAsADAAEAAIADAANAAQABAANAAIADQAJAAIADQAOAAkACQAOAAIADQAIAA8ADQAPAA4ADgABAAIADgAPAAEAAQAPAAIADwAFAAIADwAQAAUABQAQAAIADwAIABAAEQAIAAIAEAAIABEAAwARAAIAEAARAAMAEAADAAIA"), 0.0487416, PackedByteArray("BgAAAAIABgAHAAAAAAAHAAIACAAHAAYACAAGAAIABwAEAAIABwAJAAQACAAJAAcABAAJAAIAAwAIAAIABQAIAAMABQADAAIACQAIAAUAAQAFAAIACQAFAAEACQABAAIA"), 0.210714, PackedByteArray("AAAEAAIAAwAEAAAAAwAAAAIABAADAAUABQADAAIABAABAAIAAQAFAAIABAAFAAEA"), 0.627591, PackedByteArray("AAABAAIAAQADAAIAAwAAAAIAAwABAAAA")],
+"name": "Material.007",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 33,
+"vertex_data": PackedByteArray("gdoAAH0lAAB9JQAAgdoAAP9/////fwAAfSUAAH0lAACB2gAAgdoAAAAAAAD/fwAA+JgAAHUCAAD//wAA/38AAANPAAC+CQAA/38AAP//AAD7sAAAvgkAAED2AAADTwAAQPYAAPuwAAD7sAAAQPYAAANPAABA9gAAvgkAAPuwAAC+CQAAA08AAOI4AACSFQAA/38AAAAAAAAGZwAAdQIAABzHAACSFQAAbOoAAOI4AACJ/QAABmcAAIn9AAD4mAAAbOoAABzHAAD4mAAAif0AABzHAABs6gAAkhUAAOI4AAB1AgAA+JgAAHUCAAAGZwAA4jgAAGzqAACSFQAAHMcAAAZnAACJ/QAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_e4do0"]
+resource_name = "Figuras_Cone_002"
+_surfaces = [{
+"aabb": AABB(-1, -1, -1, 2, 2, 2),
+"attribute_data": PackedByteArray("cWuNlI4UcOv/P/+/jhSNlI2UjZSNlHDrcOuNlHFrcOuPAv+/cOtw646C/7/8S72DcH3/v3woPIf/P2/9+8u9g2/9/798qDyH/79v/YJXPIfCeHyo3R3pjMJ4gtc8B3yoPAeC14JXwvh8KML4PId8qN2d6Yw8h4LXfKjC+ILXwviC1zyHwvh8qML4gtf/P46CAzS9gyFi6YwVc92d6gzdnUF8ArS9AwK0QXz7y70D+8sVcyHi6gwh4iFiFPPdHRTz/EtB/AM0QfwCtL2D/7+OgiHi6YwU892dQfwCtEH8+8sU8yHi+8tB/CHiFPMCtEH83Z0U872D+8vpjCHi6Yzdnb2DArQ="),
+"format": 34896613399,
+"index_count": 186,
+"index_data": PackedByteArray("IwALAAIACwATAAIAJAAjAAIAEwAlAAIADQAkAAIAJQAAAAIAFQANAAIAAAAmAAIAAwAVAAIAJgAUAAIAJwADAAIAFAAoAAIAFwAnAAIAKAAMAAIAKQAXAAIADAAqAAIACAApAAIAKgAWAAIAKwAIAAIAFgAsAAIAGAArAAIALAAHAAIALQAYAAIABwAuAAIAAQAtAAIALgAZAAIALwABAAIAGQAwAAIAGgAvAAIAMAAOAAIAMQAaAAIADgAxAAIAMgAPADMADwA0ACAAMgA0AA8ANAA1AAYANAA2ADUANQA2ACEAMgA2ADQANgA3ABAANgA4ADcANwA4ACIANgA5ADgAMgA5ADYAOAA6AAkAOAA5ADoAOgA5AB8AOQA7ABIAOQA8ADsAOwA8AB4AOQAyAD0AOQA9ADwAPAA+AAUAPAA9AD4APgA9AB0AHAAyABEAPwAyABwAPQAyAD8APwAcAAQAPQA/AEAAQAA/ABsAPQBAAAoA"),
+"lods": [0.0223411, PackedByteArray("CwATAAIAEwAAAAIADQALAAIAAAAUAAIAFQANAAIAFAAMAAIAAwAVAAIADAAWAAIAFwADAAIAFgAHAAIACAAXAAIAGAAIAAIABwAZAAIAAQAYAAIAGQAOAAIAGgABAAIADgAaAAIAGwAcAAQAGwARABwAHQAbAAoAHQARABsAHgAdAAUAHwAdAB4AHwARAB0AHwAeABIAEQAgAA8AEQAhACAAEQAfACEAIAAhAAYAIQAfACIAIgAfAAkAIQAiABAA"), 0.0487416, PackedByteArray("CwAAAAIAAAAMAAIADQALAAIAAwANAAIADAAHAAIACAADAAIABwAOAAIAAQAIAAIADgABAAIADwAQAAYAEQAQAA8AEQASABAAEAASAAkAEgARAAoACgARAAQAEgAKAAUA"), 0.210714, PackedByteArray("AAAHAAIABwABAAIAAwAAAAIAAQAIAAIACAADAAIACQAKAAUACQAEAAoABAAJAAYA"), 0.627591, PackedByteArray("AAABAAIAAQADAAIAAwAAAAIABAAFAAYA")],
+"material": SubResource("StandardMaterial3D_o4oeu"),
+"name": "Material.007",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 65,
+"vertex_data": PackedByteArray("gdoAAH0lMOB9JQAAgdoPtP9/////f/+/fSUAAH0lMOB9JQAAfSX/P30lAACB2v8/gdoAAH0l/z+B2gAAgdoPtAAAAAD/f2jLgdoAAIHa/z8AAAAA/3//P/iYAAB1Avnr//8AAP9/aMsDTwAAvgn76P9/AAD//+OS+JgAAHUC/z///wAA/3//PwNPAAC+Cf8//38AAP///z/7sAAAvgn76ED2AAADTwbW4jgAAJIV4ORA9gAA+7BgwL4JAAADTwbWvgkAAPuwYMD7sAAAQPaMowNPAABA9oyjvgkAAANP/z/iOAAAkhX/P74JAAD7sP8/A08AAED2/z/7sAAAQPb/P/uwAAC+Cf8/QPYAAANP/z9A9gAA+7D/P/9/AAAAABvtBmcAAHUC+escxwAAkhXg5GzqAADiODDbkhUAAOI4MNuJ/QAABmfB0HUCAAAGZ8HQif0AAPiY98V1AgAA+Jj3xWzqAAAcx3+6khUAABzHf7ocxwAAbOqdrOI4AABs6p2s+JgAAIn9GJkGZwAAif0YmQZnAAB1Av8//38AAAAA/z8cxwAAkhX/P2zqAADiOP8/if0AAAZn/z+J/QAA+Jj/P2zqAAAcx/8/+JgAAIn9/z8cxwAAbOr/PwZnAACJ/f8/4jgAAGzq/z91AgAA+Jj/P5IVAAAcx/8/khUAAOI4/z91AgAABmf/P6DIfVqI5uzO////f33aXrcAAP9/AAD/fwAA/38RsYhmntzAxgAA/38AAP9/1+f2bD25nlxK4hen////fwAA/38AAP9/AAD/fwAA/3/m2Epilr8dWuPcsrBNtNNgHdpnwNLgsMurtOht5+1SywAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/////f/bsJphLz+RcnMPKWcnZYrwyvB5bHdvMw562iF6I3mDJXrJ8Y3zjoM0hsftp++nczvnCEHMQ8wW9AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_xbjle")
+
+[sub_resource type="Resource" id="Resource_ykamw"]
+script = ExtResource("5_pxfd6")
+closed_pose = ExtResource("4_kst1c")
+metadata/_custom_type_script = "uid://dhha3lml0btb8"
+
+[sub_resource type="Resource" id="Resource_t3ue3"]
+script = ExtResource("5_pxfd6")
+closed_pose = ExtResource("7_7wahs")
+metadata/_custom_type_script = "uid://dhha3lml0btb8"
+
+[node name="PickableObject" instance=ExtResource("1_kst1c")]
+
+[node name="CollisionShape3D" parent="." index="0"]
+transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, 0, 0, 0)
+shape = SubResource("BoxShape3D_kst1c")
+
+[node name="Cone_001" type="MeshInstance3D" parent="." index="1"]
+transform = Transform3D(0.08, 0, 0, 0, 0.08, 0, 0, 0, 0.08, 0, 0, 0)
+mesh = SubResource("ArrayMesh_e4do0")
+skeleton = NodePath("")
+
+[node name="HighlightRing" parent="." index="2" instance=ExtResource("2_7wahs")]
+
+[node name="GrabPointHandLeft" parent="." index="3" instance=ExtResource("3_ovrac")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0661012, 0, -0.0917679)
+hand_pose = SubResource("Resource_ykamw")
+
+[node name="GrabPointHandRight" parent="." index="4" instance=ExtResource("6_qnegu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0586573, 0, -0.0928974)
+hand_pose = SubResource("Resource_t3ue3")

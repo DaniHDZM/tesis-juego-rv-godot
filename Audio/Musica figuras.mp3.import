@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dw23xbgoas4np"
+path="res://.godot/imported/Musica figuras.mp3-54ceae9b35794131249e2c904501d3b8.mp3str"
+
+[deps]
+
+source_file="res://Audio/Musica figuras.mp3"
+dest_files=["res://.godot/imported/Musica figuras.mp3-54ceae9b35794131249e2c904501d3b8.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

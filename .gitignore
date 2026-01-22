@@ -2,3 +2,22 @@
 .godot/
 build/
 android/
+
+
+.import/
+.export/
+*.translation
+
+# Builds / exports
+*.exe
+*.apk
+*.aab
+*.x86_64
+*.pck
+*.zip
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

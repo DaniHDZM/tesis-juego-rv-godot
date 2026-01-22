@@ -1,0 +1,34 @@
+[gd_scene load_steps=7 format=3 uid="uid://b6blgrcvcrvxf"]
+
+[ext_resource type="PackedScene" uid="uid://qbmx03iibuuu" path="res://addons/godot-xr-tools/staging/scene_base.tscn" id="1_0f6hs"]
+[ext_resource type="PackedScene" uid="uid://b4kad2kuba1yn" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/left_hand_low.tscn" id="2_rjbp1"]
+[ext_resource type="PackedScene" uid="uid://cqhw276realc" path="res://addons/godot-xr-tools/functions/function_pointer.tscn" id="3_dah8o"]
+[ext_resource type="PackedScene" uid="uid://l2n30mpbkdyw" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/right_hand_low.tscn" id="4_54o6n"]
+[ext_resource type="PackedScene" uid="uid://clujaf3u776a3" path="res://addons/godot-xr-tools/objects/viewport_2d_in_3d.tscn" id="5_w642a"]
+[ext_resource type="PackedScene" uid="uid://b6c4iyc2c8fkb" path="res://Scenes/Menu.tscn" id="6_kj8hf"]
+
+[node name="SceneBase" instance=ExtResource("1_0f6hs")]
+time_limit = 120.0
+
+[node name="LeftHand" parent="XROrigin3D/LeftHand" index="0" instance=ExtResource("2_rjbp1")]
+
+[node name="FunctionPointer" parent="XROrigin3D/LeftHand/LeftHand" index="2" instance=ExtResource("3_dah8o")]
+show_laser = 2
+laser_length = 1
+
+[node name="RightHand" parent="XROrigin3D/RightHand" index="0" instance=ExtResource("4_54o6n")]
+
+[node name="FunctionPointer" parent="XROrigin3D/RightHand" index="1" instance=ExtResource("3_dah8o")]
+show_laser = 2
+laser_length = 1
+
+[node name="Viewport2Din3D" parent="." index="1" instance=ExtResource("5_w642a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6362, -1.90386)
+scene = ExtResource("6_kj8hf")
+viewport_size = Vector2(640, 360)
+transparent = 0
+unshaded = true
+scene_properties_keys = PackedStringArray("menu_xr.gd")
+
+[node name="Timer" type="Timer" parent="." index="2"]
+autostart = true

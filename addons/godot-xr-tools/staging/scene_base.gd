@@ -2,6 +2,9 @@
 class_name XRToolsSceneBase
 extends Node3D
 
+var elapsed_time: int = 0
+var counting: bool = true
+@export var time_limit: float = 180.0
 
 ## XR Tools Scene Base Class
 ##
@@ -42,7 +45,8 @@ signal request_reset_scene(user_data)
 ## Interface
 
 func _ready() -> void:
-	pass
+	$Timer.start()
+	ScoreManager.reset()
 
 
 # Add support for is_xr_class on XRTools classes
@@ -192,3 +196,21 @@ func load_scene(p_scene_path : String, user_data = null) -> void:
 ## Any [param user_data] provided is passed into the new scene.
 func reset_scene(user_data = null) -> void:
 	emit_signal("request_reset_scene", user_data)
+
+
+func _on_timer_timeout() -> void:
+	elapsed_time += 1
+
+
+func _process(delta: float) -> void:
+	if counting:
+		elapsed_time += delta
+
+		# Mostrar tiempo (en segundos enteros)
+		# print("Tiempo:", int(elapsed_time))
+
+		# Verificar si llegó al límite
+		if elapsed_time >= time_limit:
+			counting = false
+			# print("¡Tiempo terminado!")
+			get_tree().change_scene_to_file("res://game/main.tscn")
